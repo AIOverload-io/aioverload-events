@@ -1,3 +1,9 @@
+# Prerequisite: the sibling crate AIOverload-io/aioverload-shared must exist on the
+# GitHub remote (its main pushed) before this repository's release-plz can pass —
+# the crate is a path dependency and the job checks it out next to this one. If the
+# org repositories are private, that sibling checkout additionally needs a GitHub
+# App token (the same pattern the release-plz credentials use).
+
 name: release-plz
 
 on:
