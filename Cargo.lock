@@ -32,6 +32,7 @@ dependencies = [
 [[package]]
 name = "aioverload-shared"
 version = "0.1.0"
+source = "git+https://github.com/AIOverload-io/aioverload-shared.git#2fe2bba75e802e4347f9782e1aa313f174af2b8f"
 dependencies = [
  "clap",
  "figment",

@@ -1,8 +1,6 @@
-# Prerequisite: the sibling crate AIOverload-io/aioverload-shared must exist on the
-# GitHub remote (its main pushed) before this repository's release-plz can pass —
-# the crate is a path dependency and the job checks it out next to this one. If the
-# org repositories are private, that sibling checkout additionally needs a GitHub
-# App token (the same pattern the release-plz credentials use).
+# aioverload-shared is consumed as a git dependency (public remote:
+# https://github.com/AIOverload-io/aioverload-shared.git), so release-plz
+# needs no sibling checkout — cargo fetches it like any other dependency.
 
 name: release-plz
 
@@ -28,17 +26,6 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      # The crate depends on its sibling aioverload-shared through a path
-      # dependency; release-plz parses the manifest, so the sibling must sit
-      # next to this checkout. If the org repos are private, this checkout needs
-      # a GitHub App token at push time (the same pattern the release-plz
-      # credentials use) — to be configured when the repos are pushed.
-      - uses: actions/checkout@v5
-        with:
-          repository: AIOverload-io/aioverload-shared
-          path: shared-checkout
-      - name: Place the sibling crate next to this checkout
-        run: mv "$GITHUB_WORKSPACE/shared-checkout" "$GITHUB_WORKSPACE/../aioverload-shared"
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       # The org policy forbids the built-in GITHUB_TOKEN from opening PRs, so
