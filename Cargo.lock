@@ -20,9 +20,11 @@ dependencies = [
  "aioverload-shared",
  "async-nats",
  "axum",
+ "base64 0.22.1",
  "chrono",
  "futures",
  "futures-timer",
+ "nkeys",
  "reqwest 0.12.28",
  "schemars 1.2.3",
  "serde",
@@ -54,7 +56,7 @@ dependencies = [
 [[package]]
 name = "aioverload-iam"
 version = "0.1.0"
-source = "git+https://github.com/AIOverload-io/aioverload-iam.git#b46255492cef0a096262149f8f7b9485479284b4"
+source = "git+https://github.com/AIOverload-io/aioverload-iam.git#d4c1bafac449c58656cf0b17ae1d7b068af89295"
 dependencies = [
  "aioverload-events 0.1.0 (git+https://github.com/AIOverload-io/aioverload-events.git)",
  "aioverload-shared",
@@ -74,7 +76,7 @@ dependencies = [
 [[package]]
 name = "aioverload-iam-server"
 version = "0.1.0"
-source = "git+https://github.com/AIOverload-io/aioverload-iam.git#b46255492cef0a096262149f8f7b9485479284b4"
+source = "git+https://github.com/AIOverload-io/aioverload-iam.git#d4c1bafac449c58656cf0b17ae1d7b068af89295"
 dependencies = [
  "aioverload-events 0.1.0 (git+https://github.com/AIOverload-io/aioverload-events.git)",
  "aioverload-iam",
@@ -2540,9 +2542,9 @@ dependencies = [
 
 [[package]]
 name = "pin-project-lite"
-version = "0.2.18"
+version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
 name = "pkcs8"
